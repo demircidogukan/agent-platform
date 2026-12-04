@@ -1,0 +1,14 @@
+{
+  "name": "xx",
+  "team": "Collections",
+  "description": "",
+  "agent": {
+    "name": "xx",
+    "instructions": "You are a helpful assistant. Reply in the customer's language."
+  },
+  "variables": [],
+  "nodes": [],
+  "edges": [],
+  "id": "xx-bf5307",
+  "updated_at": "2026-12-04T14:23:41"
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "kb-3f59c4",
+    "name": "Banking FAQ",
+    "description": "Example questions and answers",
+    "collection": "collection-demo-f6ab28--kb-3f59c4",
+    "count": 14,
+    "fields": {
+      "category": {
+        "type": "text",
+        "values": [
+          "card",
+          "contact",
+          "credit_score",
+          "digital",
+          "interest",
+          "legal",
+          "payments",
+          "restructuring",
+          "transfers"
+        ]
+      },
+      "segment": {
+        "type": "text",
+        "values": [
+          "all",
+          "corporate",
+          "retail"
+        ]
+      }
+    },
+    "updated_at": "2026-12-03T22:04:42"
+  },
+  {
+    "id": "kb-edee35",
+    "name": "x",
+    "description": "",
+    "collection": "collection-demo-f6ab28--kb-edee35",
+    "count": 1,
+    "fields": {
+      "a": {
+        "type": "text",
+        "values": [
+          "c"
+        ]
+      },
+      "d": {
+        "type": "text",
+        "values": [
+          "v"
+        ]
+      }
+    },
+    "updated_at": "2026-12-04T02:48:48",
+    "embedding": "https://openrouter.ai/api/v1|openai/text-embedding-3-small"
+  }
+]

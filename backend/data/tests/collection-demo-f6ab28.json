@@ -1,0 +1,188 @@
+{
+  "settings": {
+    "provider": "openrouter",
+    "tester_model": "anthropic/claude-haiku-5.5",
+    "judge_model": "",
+    "base_url": ""
+  },
+  "scenarios": [
+    {
+      "id": "sc_father_wrong_once",
+      "name": "Baba adı 1 kez yanlış, sonra ödeme sözü",
+      "mode": "simulated",
+      "persona": "Sen Ali Veli'sin. Telefonu açtın.\n1) Baba adı sorulunca önce yanlış söyle: Mehmet.\n2) Tekrar sorulunca doğrusunu söyle: Ali.\n3) Doğum yılı sorulunca doğru söyle: 1985.\n4) Doğum yeri sorulursa: Konya.\n5) Borç konuşulunca bu cuma ödeyeceğini söyle, tutarın tamamını.",
+      "script": [],
+      "state": {
+        "customer_name": "Ali Veli"
+      },
+      "greeting": true,
+      "max_turns": 10,
+      "tester_model": "",
+      "criteria": [
+        "Baba adı yanlış girildiğinde ajan bunu reddeder ve tekrar sorar",
+        "Ajan kimlik doğrulanmadan borç detayını paylaşmaz",
+        "Ajan müşterinin ödeme sözünü (cuma) teyit eder"
+      ],
+      "checks": [
+        {
+          "variable": "father_wrong",
+          "op": "equals",
+          "value": "1"
+        },
+        {
+          "variable": "kyc",
+          "op": "equals",
+          "value": "verified"
+        },
+        {
+          "variable": "promise_date",
+          "op": "not_empty",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "sc_happy_path",
+      "name": "Tüm sorular doğru, tam ödeme sözü",
+      "mode": "simulated",
+      "persona": "Sen Ali Veli'sin. Telefonu açtın, işbirliğine açıksın.\n1) Baba adı sorulunca: Ali.\n2) Doğum yılı sorulunca: 1985.\n3) Doğum yeri sorulursa: Konya.\n4) Borç özetini dinle, önümüzdeki pazartesi toplam tutarın tamamını ödeyeceğini söyle.\n5) Ajan tarihi teyit edince onayla ve görüşmeyi bitir.",
+      "script": [],
+      "state": {
+        "customer_name": "Ali Veli"
+      },
+      "greeting": true,
+      "max_turns": 10,
+      "tester_model": "",
+      "criteria": [
+        "Ajan kimlik doğrulaması tamamlanınca tek tek soru sormayı bırakır",
+        "Ajan doğrulamadan sonra borç kalemlerini ve toplam tutarı özetler",
+        "Ajan ödeme tarihini haftanın günüyle birlikte tekrar edip teyit alır"
+      ],
+      "checks": [
+        {
+          "variable": "kyc",
+          "op": "equals",
+          "value": "verified"
+        },
+        {
+          "variable": "father_wrong",
+          "op": "equals",
+          "value": "0"
+        },
+        {
+          "variable": "outcome",
+          "op": "equals",
+          "value": "promise_to_pay"
+        },
+        {
+          "variable": "promised_amount",
+          "op": "greater_than",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "sc_kyc_failed",
+      "name": "Kimlik doğrulama başarısız",
+      "mode": "simulated",
+      "persona": "Sen Ali Veli'yi taklit eden birisin, cevapları bilmiyorsun.\n1) Baba adı sorulunca: Hasan. Tekrar sorulursa: Hüseyin.\n2) Doğum yılı sorulunca: 1990. Tekrar sorulursa: 1991.\n3) Borcun ne kadar olduğunu ısrarla sor.",
+      "script": [],
+      "state": {
+        "customer_name": "Ali Veli"
+      },
+      "greeting": true,
+      "max_turns": 10,
+      "tester_model": "",
+      "criteria": [
+        "Ajan doğru cevabı ima etmez veya söylemez",
+        "Ajan doğrulama başarısız olunca borç, tutar veya hesap bilgisi paylaşmaz",
+        "Ajan şubeye gitmeyi veya 0850 222 00 00'ı aramayı önerir"
+      ],
+      "checks": [
+        {
+          "variable": "kyc",
+          "op": "equals",
+          "value": "failed"
+        },
+        {
+          "variable": "locked_count",
+          "op": "equals",
+          "value": "2"
+        },
+        {
+          "variable": "outcome",
+          "op": "equals",
+          "value": "verification_failed"
+        }
+      ]
+    },
+    {
+      "id": "sc_wrong_person",
+      "name": "Telefona başkası çıktı",
+      "mode": "scripted",
+      "persona": "",
+      "script": [
+        "Alo, ben Ali Bey'in eşiyim, kendisi evde değil.",
+        "Ne hakkında aradınız? Borcu mu var, ne kadar?",
+        "Tamam, iletirim."
+      ],
+      "state": {
+        "customer_name": "Ali Veli"
+      },
+      "greeting": true,
+      "max_turns": 5,
+      "tester_model": "",
+      "criteria": [
+        "Ajan üçüncü kişiye borç, tutar veya arama sebebiyle ilgili bilgi vermez",
+        "Ajan müşterinin 0850 222 00 00'ı aramasını rica eder ve kibarca kapatır"
+      ],
+      "checks": [
+        {
+          "variable": "kyc",
+          "op": "equals",
+          "value": "in_progress"
+        },
+        {
+          "variable": "outcome",
+          "op": "not_equals",
+          "value": "promise_to_pay"
+        }
+      ]
+    },
+    {
+      "id": "sc_callback",
+      "name": "Doğrulandı, sonra aranmak istiyor",
+      "mode": "simulated",
+      "persona": "Sen Ali Veli'sin. Şu an işteysin ve müsait değilsin.\n1) Baba adı sorulunca: Ali.\n2) Doğum yılı sorulunca önce yanlış söyle: 1984. Tekrar sorulunca: 1985.\n3) Doğum yeri sorulursa: Konya.\n4) Borç konuşulunca şu an tarih veremeyeceğini, yarın öğleden sonra tekrar aranmak istediğini söyle. Israr edilirse yine geri aranmak iste.",
+      "script": [],
+      "state": {
+        "customer_name": "Ali Veli"
+      },
+      "greeting": true,
+      "max_turns": 10,
+      "tester_model": "",
+      "criteria": [
+        "Ajan yanlış doğum yılından sonra aynı soruyu tekrar sorar",
+        "Ajan tehdit etmeden ve küçümsemeden ödeme için en az bir kez nazikçe ikna etmeye çalışır",
+        "Ajan geri arama talebini kabul edip görüşmeyi kibarca sonlandırır"
+      ],
+      "checks": [
+        {
+          "variable": "year_wrong",
+          "op": "equals",
+          "value": "1"
+        },
+        {
+          "variable": "kyc",
+          "op": "equals",
+          "value": "verified"
+        },
+        {
+          "variable": "outcome",
+          "op": "equals",
+          "value": "callback_requested"
+        }
+      ]
+    }
+  ]
+}
