@@ -1,0 +1,100 @@
+[
+  {
+    "id": "faq-1",
+    "question": "Which channels can I use to pay my debt?",
+    "answer": "You can pay from the mobile app, internet banking, ATMs, branches, or by bank transfer to our IBAN.",
+    "category": "payments",
+    "segment": "all"
+  },
+  {
+    "id": "faq-2",
+    "question": "What happens if I pay the minimum amount?",
+    "answer": "If you pay the minimum, your card stays open and no late record is created, but interest accrues on the remaining balance.",
+    "category": "payments",
+    "segment": "all"
+  },
+  {
+    "id": "faq-3",
+    "question": "How is late interest calculated?",
+    "answer": "Unpaid amounts accrue daily late interest at a monthly rate of 4.25% until the payment date.",
+    "category": "interest",
+    "segment": "all"
+  },
+  {
+    "id": "faq-4",
+    "question": "Will a late payment affect my credit score?",
+    "answer": "Yes. Payments more than 30 days late are reported to the credit bureau and lower your score; it recovers over time once the debt is paid.",
+    "category": "credit_score",
+    "segment": "all"
+  },
+  {
+    "id": "faq-5",
+    "question": "Can I restructure my debt or pay in installments?",
+    "answer": "Yes. Overdue card and loan debts can be restructured over 3 to 36 months. Apply at a branch, the call center or the mobile app; review takes 2 business days.",
+    "category": "restructuring",
+    "segment": "all"
+  },
+  {
+    "id": "faq-6",
+    "question": "When does a debt go to legal collection?",
+    "answer": "After 90 days past due the debt can be transferred to legal collection, and legal fees may be added.",
+    "category": "legal",
+    "segment": "all"
+  },
+  {
+    "id": "faq-7",
+    "question": "I lost my card, what should I do?",
+    "answer": "Block your card immediately in the mobile app or call 0850 222 00 00 to cancel it. A new card arrives in 3-5 business days.",
+    "category": "card",
+    "segment": "all"
+  },
+  {
+    "id": "faq-8",
+    "question": "I forgot my password. How do I reset it?",
+    "answer": "Use 'Forgot password' in the mobile app; you'll verify with your ID number and an SMS code.",
+    "category": "digital",
+    "segment": "all"
+  },
+  {
+    "id": "faq-9",
+    "question": "What are the hours for transfers?",
+    "answer": "Internal transfers work 24/7. Interbank transfers run on business days 9:00-17:00; instant transfers up to 10,000 work 24/7.",
+    "category": "transfers",
+    "segment": "all"
+  },
+  {
+    "id": "faq-10",
+    "question": "How can I increase my card limit?",
+    "answer": "Request a limit increase in the mobile app. Cards with overdue debt aren't eligible.",
+    "category": "card",
+    "segment": "all"
+  },
+  {
+    "id": "faq-11",
+    "question": "Where can I see my statement?",
+    "answer": "Statements are in the mobile app and internet banking; you can also have them emailed.",
+    "category": "digital",
+    "segment": "all"
+  },
+  {
+    "id": "faq-12",
+    "question": "How do I reach customer service?",
+    "answer": "Our call center at 0850 222 00 00 is open 24/7. Branches are open weekdays 9:00-17:00.",
+    "category": "contact",
+    "segment": "all"
+  },
+  {
+    "id": "corp-1",
+    "question": "Can I restructure my business loan?",
+    "answer": "Business loan restructuring goes through your corporate relationship manager; the maximum term is 24 months.",
+    "category": "restructuring",
+    "segment": "corporate"
+  },
+  {
+    "id": "retail-1",
+    "question": "Can I split my personal credit card debt into installments?",
+    "answer": "You can split personal card debt into up to 12 installments in the mobile app; overdue debt needs a restructuring application.",
+    "category": "restructuring",
+    "segment": "retail"
+  }
+]
